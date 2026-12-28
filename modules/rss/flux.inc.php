@@ -29,7 +29,7 @@ $template->setBlock('centre','itemlist');
 $template->setBlock('centre','items');
 
 $template->setVar(array(
-	'link'	=>	dirname('http://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/',
+	'link'	=>	dirname('https://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/',
 	'title'	=>	utf8_decode(TITLE.' - '.$flux[0]),
 	'date'	=>	$string->getIso8601(time())
 ));

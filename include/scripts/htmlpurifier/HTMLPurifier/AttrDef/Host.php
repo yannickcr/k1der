@@ -20,7 +20,7 @@ class HTMLPurifier_AttrDef_Host extends HTMLPurifier_AttrDef
      */
     var $ipv6;
     
-    function HTMLPurifier_AttrDef_Host() {
+    function __construct() {
         $this->ipv4 = new HTMLPurifier_AttrDef_IPv4();
         $this->ipv6 = new HTMLPurifier_AttrDef_IPv6();
     }

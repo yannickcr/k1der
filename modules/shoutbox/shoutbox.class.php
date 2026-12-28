@@ -36,7 +36,7 @@ class shoutbox {
 			$message['txt']=$bbcode->MiniBBCodeToHtml($message['txt']);
 		}
 		
-		if(count($message)>0) return $message;
+		if(count((array)$message)>0) return $message;
 		else return false;
 	}
 	

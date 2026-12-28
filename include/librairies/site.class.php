@@ -20,7 +20,7 @@ class site {
 	 * @author	Yannick Croissant
 	 * @access	public
 	 */
-	function site() {
+	function __construct() {
 		global $sql;
 		$req=$sql->query('SELECT name,value FROM config');
 		while($info=$sql->fetchAssoc($req)) $this->config[$info['name']]=$info['value'];
@@ -89,8 +89,8 @@ class site {
 	}
 
 	function is_naked_day() {
-		$start = date('U', mktime(-12,0,0,04,09,date('Y')));
-		$end = date('U', mktime(36,0,0,04,09,date('Y')));
+		$start = date('U', mktime(-12,0,0,4,9,date('Y')));
+		$end = date('U', mktime(36,0,0,4,9,date('Y')));
 		$z = date('Z') * -1;
 		$now = time() + $z;
 		if ( $now >= $start && $now <= $end ) return true;
@@ -112,7 +112,7 @@ class site {
 		);
 		if(is_int($message)) $message=$messages[$message];
 		else if($message=='redirect') {
-			header('location:'.dirname('http://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/');
+			header('location:'.dirname('https://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/');
 			exit();
 		}
 		// Message  l'administrateur
@@ -282,7 +282,7 @@ class site {
 		global $string;
 		if(!@unserialize($arg)) $arg=$string->unhtmlentities($arg);
 		if($nohtml==true && !@unserialize($arg)) $arg=strip_tags($arg);
-		if($htmlentities==true && !@unserialize($arg)) $arg=htmlentities($arg);
+		if($htmlentities==true && !@unserialize($arg)) $arg=htmlentities($arg,ENT_COMPAT);
 
 		if($addslashes==true) $arg=addslashes($arg);
 		return $arg;
@@ -316,7 +316,7 @@ class site {
 		$hostname=$_SERVER['SERVER_NAME'];
 		$dir=trim(dirname($_SERVER['PHP_SELF']),'\/');
 		if(!empty($dir)) $dir=$dir.'/';
-		return 'http://'.$hostname.'/'.$dir;
+		return 'https://'.$hostname.'/'.$dir;
 	}
 
 	function showErrors(&$t,$parent,$erreurs) {

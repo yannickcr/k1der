@@ -1,6 +1,6 @@
 # K1der.net
 
-This repository is an archive of the [k1der.net](http://k1der.net) website source code.
+This repository is an archive of the [k1der.net](https://k1der.net) website source code.
 
 ## [v1](https://github.com/yannickcr/k1der.net/tree/v1) (2001-2002)
 
@@ -22,12 +22,18 @@ The SQL Schema is available in `k1der1.sql`. The schema was extracted without an
 
 During it's lifetime the project was converted between different encodings and some special characters were lost during the conversions. It is very visible in the (french) comments in the code.
 
-## [v3](https://github.com/yannickcr/k1der.net/tree/main) (2005-2007)
+## [v3](https://github.com/yannickcr/k1der.net/tree/v3) (2005-2007)
 
-This is the source code that still power [k1der.net](http://k1der.net) to this day.
+This is the source code that powered [k1der.net](https://k1der.net) until December 2026.
 
 It's a full rewrite of the original website, still in PHP but with an attempt to have a better structure with some url rewrite, a routing system (in xml :| ) and a templating system. Everything is splitted into modules that can be activated/deactivated depending of your needs. Original README can be found [here](README).
 
 Like the v2, the project should run on PHP5 (tested with 5.6.30) if you set `error_reporting` to `E_ERROR` (there is a lots of `E_DEPRECATED`!).
 
 The SQL Schema is available in `k1dernet.sql`. The schema was extracted without any data and I doubt the website would work with an empty database (I did not test it). You may need to manually add some records into the database to make it work.
+
+## [main](https://github.com/yannickcr/k1der.net/tree/main) (2026)
+
+This is the v3 with the minimum of changes needed to run on PHP 8.5 and over HTTPS. It is the version that powers [k1der.net](https://k1der.net) today.
+
+The functions removed from PHP since PHP5 (`mysql_*`, `ereg*`, `each`) are redefined in [`include/compat.php`](include/compat.php), so most of the original code is untouched. The blogs (`modules/blogs`) and phpMyVisites (`include/scripts/phpmyvisites`) were not ported and still need PHP5.

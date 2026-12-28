@@ -2,7 +2,11 @@ RewriteEngine on
 RewriteCond %{HTTP_HOST}                !^www.k1der.net(:80)?$ [NC]
 RewriteCond %{HTTP_HOST}                !^k1der.net(:80)?$ [NC]
 # RewriteRule ^(.*)                       http://www.k1der.net/$1 [L,R=404]
-RewriteRule ^(.*)                       http://www.k1der.net/$1 [L,R=302]
+RewriteRule ^(.*)                       https://www.k1der.net/$1 [L,R=302]
+
+# HTTPS
+RewriteCond %{HTTPS}                    !=on
+RewriteRule ^(.*)                       https://%{HTTP_HOST}/$1 [L,R=301]
 
 #<IfModule mod_gzip.c>
 #	mod_gzip_on Yes
@@ -12,7 +16,8 @@ RewriteRule ^(.*)                       http://www.k1der.net/$1 [L,R=302]
 #	mod_gzip_item_exclude         mime       ^image/
 #</IfModule>
 
-php_value allow_url_fopen 1
+# Non supporté sur le nouvel hébergement, à définir dans .user.ini
+# php_value allow_url_fopen 1
 
 # AddHandler application/x-httpd-php .css
 # php_value auto_prepend_file /home/www/aab44823bc0e37b6d1f46896afcb58c9/web/include/gzip-css.php

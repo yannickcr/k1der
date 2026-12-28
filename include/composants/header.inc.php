@@ -22,7 +22,7 @@ $this->addCss($template->root.'style.css','screen',true);
 
 $this->addJs('include/js/scripts.inc.js',true);
 $this->addJs('include/js/lightbox.inc.js');
-$template->setVar('header.base',dirname('http://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/');
+$template->setVar('header.base',dirname('https://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/');
 $this->toparse[]='header';
 
 // PHP-Stats

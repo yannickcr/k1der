@@ -72,8 +72,8 @@ $photos=$string->listDir('medias/galeries/'.$string->clean($info['nom']).'/photo
 /**
  * Pagination
  */
-$membres->makePages($template,ceil(count($photos)/$nb),($start/$nb)+1,$nb,$start);
-if(ceil(count($photos)/$nb)>1) $template->parse('paginnation', true);
+$membres->makePages($template,ceil(count((array)$photos)/$nb),($start/$nb)+1,$nb,$start);
+if(ceil(count((array)$photos)/$nb)>1) $template->parse('paginnation', true);
 
 $res=$sql->query('
 	SELECT

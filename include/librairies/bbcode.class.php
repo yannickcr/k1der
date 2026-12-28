@@ -238,7 +238,7 @@ class bbcode {
 			$smileys=unserialize($site->config('smileys'));
 			foreach($smileys as $code => $image) {
 				$code=preg_quote($code,'/');
-				$string=preg_replace( "!(?<=[^\w&;/])".$code."!",'<img class="messsmiley" alt="'.stripslashes($code).'" title="'.stripslashes($code).'" src="'.dirname('http://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/'.'templates/'.THEME.'/images/smileys/'.$image.'" />',$string);
+				$string=preg_replace( "!(?<=[^\w&;/])".$code."!",'<img class="messsmiley" alt="'.stripslashes($code).'" title="'.stripslashes($code).'" src="'.dirname('https://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/'.'templates/'.THEME.'/images/smileys/'.$image.'" />',$string);
 			}
 
             // U
@@ -521,7 +521,7 @@ class bbcode {
      */ 
 	function cbk_Img($match) {
 		$alt=pathinfo($match[1]);
-		if(!eregi('^([a-z0-9]{3,5})://',$match[1])) $match[1]=dirname('http://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/'.$match[1];
+		if(!eregi('^([a-z0-9]{3,5})://',$match[1])) $match[1]=dirname('https://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/'.$match[1];
 		return '<img class="messimg" src="'.htmlentities($match[1]).'" alt="'.str_replace('.'.$alt['extension'],'',$alt['basename']).'" />';
 	}
 	
@@ -538,7 +538,7 @@ class bbcode {
 		$utils = new Utils();
 	
 		$alt=pathinfo($match[1]);
-		$fullUrl=dirname('http://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/';
+		$fullUrl=dirname('https://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/';
 		if(!eregi('^([a-z0-9]{3,5})://',$match[1])) {
 			if(file_exists($match[1])) $match[1]=$utils->miniature($match[1],80,60,'medias/temp/imode',50);
 			$match[1]=$fullUrl.$match[1];
@@ -600,7 +600,7 @@ class bbcode {
 	}
 	
 	function cbk_Url($match) {
-		if(!eregi('^([a-z0-9]{3,5})://',$match[1])) $match[1]=dirname('http://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/'.$match[1];
+		if(!eregi('^([a-z0-9]{3,5})://',$match[1])) $match[1]=dirname('https://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/'.$match[1];
 		if(!empty($match[2])) return '<a href="'.$match[1].'">'.$match[2].'</a>';
 		else return '<a href="'.$match[1].'">'.$match[1].'</a>';
 	}

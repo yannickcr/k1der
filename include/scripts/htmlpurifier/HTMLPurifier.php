@@ -73,7 +73,7 @@ class HTMLPurifier
      *                the purifier, if omitted, a default configuration is
      *                supplied (which can be overridden on a per-use basis).
      */
-    function HTMLPurifier($config = null) {
+    function __construct($config = null) {
         
         $this->config = $config ? $config : HTMLPurifier_Config::createDefault();
         

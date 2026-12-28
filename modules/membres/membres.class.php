@@ -16,7 +16,7 @@ class membres {
 	 * @author	Yannick Croissant
 	 * @access	public
 	 */
-	function membres() {
+	function __construct() {
 		global $site,$sql;
 		$this->getInfos();
 		$this->liveUpdate();
@@ -534,7 +534,7 @@ class membres {
 			}
 		}
 		if(isset($_SERVER['HTTP_REFERER'])) header('location:'.$_SERVER['HTTP_REFERER']);
-		else header('location:http://'.$_SERVER['SERVER_NAME']);
+		else header('location:https://'.$_SERVER['SERVER_NAME']);
 	}
 	
     /**
@@ -1393,7 +1393,7 @@ class membres {
 		if(!file_exists($file)) return false;
 				
 		$live = implode('',file($file));
-		if(!empty($live)) eval('$live='.$live.';');
+		if(!empty($live)) try { eval('$live='.$live.';'); } catch(Error $e) {}
 		else $live=array();
 		
 		// Suppression des personnes hors-ligne
@@ -1432,7 +1432,7 @@ class membres {
 		// Lecture du fichier
 		if(!file_exists($file)) return false;
 		$live = implode('',file($file));
-		if(!empty($live)) eval('$live='.$live.';');
+		if(!empty($live)) try { eval('$live='.$live.';'); } catch(Error $e) {}
 		else $live=array();
 		if(!is_array($live)) $live=array(); 
 		

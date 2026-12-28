@@ -97,7 +97,8 @@ $req=$sql->query('
 			RIGHT JOIN mod_forum_topics top ON top.forum_id=f.id
 			LEFT JOIN mod_forum_cats c ON f.cat=c.id
 	WHERE 
-		p.topic_id="'.$_GET['topic'].'"
+		p.topic_id="'.$_GET['topic'].'" &&
+		top.id=p.topic_id
 	GROUP BY 
 		p.id 
 	ORDER BY 

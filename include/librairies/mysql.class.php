@@ -16,7 +16,7 @@ class mysql {
 	 * @author	Yannick Croissant
 	 * @access	public
 	 */
-	function mysql($host, $user, $pass, $base) {
+	function __construct($host, $user, $pass, $base) {
 		$this->host=$host;
 		$this->user=$user;
 		$this->pass=$pass;

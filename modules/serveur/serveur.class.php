@@ -4,7 +4,7 @@ class serveur {
 	public $cache=true;
 	public $cachetime=150;
 
-	function Serveur($ip,$port) {
+	function __construct($ip,$port) {
 		$this->ip=$ip;
 		$this->port=$port;
 		$this->cachefile		='modules/serveur/cache/'.$this->ip.'-'.$this->port.'.txt';
@@ -129,7 +129,7 @@ class serveur {
 	}
 
 	function writeCache($infos,$file) {
-		if(count($infos)<1) return false;
+		if(count((array)$infos)<1) return false;
 		$infos=var_export($infos,true);			// Tranformation du tableau pour exportation
 		$fp=@fopen($file,"w");					// Ecriture du fichier
 		@flock($fp, LOCK_EX);					// Verrou criture
@@ -145,7 +145,7 @@ class serveur {
 
 	function getCache($file) {
 		$infos = implode('',file($file));
-		if(!empty($infos)) eval('$infos='.$infos.';');
+		if(!empty($infos)) try { eval('$infos='.$infos.';'); } catch(Error $e) {}
 		else $infos=array();
 		if(!is_array($infos)) $infos=array();
 		return $infos;

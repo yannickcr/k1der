@@ -51,7 +51,7 @@ $__autoload = array(
 );
 
 
-function __autoload($class) {
+spl_autoload_register(function($class) {
 	global $__autoload;
 
 	if(file_exists('modules/'.$class.'/'.$class.'.class.php')) require_once('modules/'.$class.'/'.$class.'.class.php');
@@ -59,5 +59,5 @@ function __autoload($class) {
 	else if (isset($__autoload[$class])) {
 		require_once $__autoload[$class];
 	}
-}
+});
 ?>

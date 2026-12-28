@@ -240,11 +240,13 @@ class HTMLPurifier_HTMLDefinition
         // reuses $e_Inline and $e_Block
         
         foreach ($e_Inline->elements as $name) {
+            if (!isset($this->info[$name])) $this->info[$name] = new stdClass();
             $this->info[$name]->type = 'inline';
         }
         
         $e_Block = new HTMLPurifier_ChildDef_Optional($e_block);
         foreach ($e_Block->elements as $name) {
+            if (!isset($this->info[$name])) $this->info[$name] = new stdClass();
             $this->info[$name]->type = 'block';
         }
         

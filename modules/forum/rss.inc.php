@@ -19,6 +19,6 @@ $rss=array(
 function forumDerniersMessages($info) {
 	global $string;
 	$cleanTitle=$string->clean($info['title']);
-	return dirname('http://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/forum/'.$cleanTitle.'-t'.$info['id'].'.html';
+	return dirname('https://'.$_SERVER["SERVER_NAME"].$_SERVER["PHP_SELF"]).'/forum/'.$cleanTitle.'-t'.$info['id'].'.html';
 }
 ?>

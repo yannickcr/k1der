@@ -51,7 +51,7 @@ if(empty($_GET['text']))
     fatal_error('Error: No text specified.') ;
     
 $text = $_GET['text'] ;
-if(get_magic_quotes_gpc())
+if(function_exists('get_magic_quotes_gpc') && get_magic_quotes_gpc())
     $text = stripslashes($text) ;
 $text = javascript_to_html($text) ;
 

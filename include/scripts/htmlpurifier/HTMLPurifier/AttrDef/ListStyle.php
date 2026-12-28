@@ -16,7 +16,7 @@ class HTMLPurifier_AttrDef_ListStyle extends HTMLPurifier_AttrDef
      */
     var $info;
     
-    function HTMLPurifier_AttrDef_ListStyle($config) {
+    function __construct($config) {
         $def = $config->getCSSDefinition();
         $this->info['list-style-type']     = $def->info['list-style-type'];
         $this->info['list-style-position'] = $def->info['list-style-position'];

@@ -57,7 +57,7 @@ foreach($players as $player) {
 	));
 	$template->parse('players',true);
 }
-if(!count($players)) $template->parse('noplayers',true);
+if(!count((array)$players)) $template->parse('noplayers',true);
 
 /**
  * 7. Affichage des erreurs

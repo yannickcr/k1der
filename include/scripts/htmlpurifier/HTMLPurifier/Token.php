@@ -58,7 +58,7 @@ class HTMLPurifier_Token_Tag extends HTMLPurifier_Token // abstract
      * @param $name         String name.
      * @param $attributes   Associative array of attributes.
      */
-    function HTMLPurifier_Token_Tag($name, $attributes = array()) {
+    function __construct($name, $attributes = array()) {
         //if ($attributes === null) var_dump(debug_backtrace());
         $this->name = ctype_lower($name) ? $name : strtolower($name);
         foreach ($attributes as $key => $value) {
@@ -136,7 +136,7 @@ class HTMLPurifier_Token_Text extends HTMLPurifier_Token
      * 
      * @param $data String parsed character data.
      */
-    function HTMLPurifier_Token_Text($data) {
+    function __construct($data) {
         $this->data = $data;
         $this->is_whitespace = ctype_space($data);
     }
@@ -158,7 +158,7 @@ class HTMLPurifier_Token_Comment extends HTMLPurifier_Token
      * 
      * @param $data String comment data.
      */
-    function HTMLPurifier_Token_Comment($data) {
+    function __construct($data) {
         $this->data = $data;
     }
     function copy() {

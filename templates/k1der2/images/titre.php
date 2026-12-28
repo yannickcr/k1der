@@ -4,7 +4,7 @@ $corps = 18;
 /* Le chemin du fichier de police True Type */
 $font = 'yikes.ttf';
 $texte = $_GET['texte'];
-if (get_magic_quotes_gpc()) $texte = stripslashes($texte); 
+if(function_exists('get_magic_quotes_gpc') && get_magic_quotes_gpc()) $texte = stripslashes($texte); 
 /* Imagettfbbox retourne les dimensions du texte */
 $size =imagettfbbox($corps,0,$font,$texte);
 $dx = abs($size[2]-$size[0]);

@@ -107,7 +107,7 @@ class HTMLPurifier_Encoder
         
         $len = strlen($str);
         for($i = 0; $i < $len; $i++) {
-            $in = ord($str{$i});
+            $in = ord($str[$i]);
             $char .= $str[$i]; // append byte to char
             if (0 == $mState) {
                 // When mState is zero we expect either a US-ASCII character 
@@ -226,7 +226,7 @@ class HTMLPurifier_Encoder
     /**
      * Translates a Unicode codepoint into its corresponding UTF-8 character.
      */
-    function unichr($code) {
+    static function unichr($code) {
         if($code > 1114111 or $code < 0 or
           ($code >= 55296 and $code <= 57343) ) {
             // bits are set outside the "valid" range as defined

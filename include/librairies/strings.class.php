@@ -5,7 +5,7 @@
  * @author	Yannick Croissant
  * @package	K1der
  */
-class string {
+class strings {
 
 	/**
 	 * Nettoie la chaine de caractère
@@ -130,7 +130,7 @@ class string {
 	 * @return	integer	Timestamp
 	 */
 	public function dateToReq($date) {
-		$mois=array('janvier'=>01,'fevrier'=>02,'mars'=>03,'avril'=>04,'mai'=>05,'juin'=>06,'juillet'=>07,'aout'=>08,'septembre'=>09,'octobre'=>10,'novembre'=>11,'decembre'=>12);
+		$mois=array('janvier'=>1,'fevrier'=>2,'mars'=>3,'avril'=>4,'mai'=>5,'juin'=>6,'juillet'=>7,'aout'=>8,'septembre'=>9,'octobre'=>10,'novembre'=>11,'decembre'=>12);
 		$date=explode('-',$date);
 		return array(mktime(0,0,0,$mois[$date[2]],$date[1],$date[3]),mktime(23,59,59,$mois[$date[2]],$date[1],$date[3]));
 	}

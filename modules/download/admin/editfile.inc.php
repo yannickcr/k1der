@@ -81,7 +81,7 @@ if(isset($erreur)) {
 		$sub_template->parse('miroir',true);
 		$sub_template->unsetVar(array('erreur-miroir'));
 		$i++;
-	} while ($i<=count($info['mirrors'])+1);
+	} while ($i<=count((array)$info['mirrors'])+1);
 }
 
 ?>

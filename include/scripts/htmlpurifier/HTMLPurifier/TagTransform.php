@@ -33,7 +33,7 @@ class HTMLPurifier_TagTransform_Simple extends HTMLPurifier_TagTransform
     /**
      * @param $transform_to Tag name to transform to.
      */
-    function HTMLPurifier_TagTransform_Simple($transform_to) {
+    function __construct($transform_to) {
         $this->transform_to = $transform_to;
     }
     

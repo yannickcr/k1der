@@ -18,7 +18,7 @@ class HTMLPurifier_AttrDef_Percentage extends HTMLPurifier_AttrDef
     /**
      * @param Bool indicating whether to forbid negative values
      */
-    function HTMLPurifier_AttrDef_Percentage($non_negative = false) {
+    function __construct($non_negative = false) {
         $this->number_def = new HTMLPurifier_AttrDef_Number($non_negative);
     }
     

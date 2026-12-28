@@ -1,7 +1,7 @@
 <?php
 class search {
 
-	function search($search,$modules) {
+	function __construct($search,$modules) {
 		global $sql;
 		$this->search=$search;
 		$this->modules=$modules;

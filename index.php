@@ -9,7 +9,7 @@
 //if(stristr($_SERVER["HTTP_ACCEPT"],"text/vnd.wap.wml")) header('location:http://wap.k1der.net');
 
 // Normal
-error_reporting(E_ALL);
+error_reporting(E_ERROR);
 ini_set('display_errors',1);
 ini_set('session.use_trans_sid',false);
 ini_set('default_charset','UTF-8');
@@ -26,10 +26,11 @@ define('PSP',stristr($_SERVER["HTTP_USER_AGENT"],"PlayStation Portable")?true:fa
 
 ob_start("ob_gzhandler");
 
+require_once('include/compat.php');		// Fonctions supprimées depuis PHP 5
 require_once('include/config.php');		// Chargement du fichier de configuration
 require_once('include/autoload.php');	// Fonction d'autoload
 
-$string	= new string();														// Création de l'objet string
+$string	= new strings();														// Création de l'objet string
 $sql	= new mysql($bdd['Host'], $bdd['User'], $bdd['Pass'], $bdd['Base']);// Création de l'objet sql
 $module	= new modules();													// Création de l'objet module
 $site	= new site();														// Création de l'objet site

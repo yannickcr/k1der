@@ -101,7 +101,7 @@ class template {
 	 * @access    public
 	 * @return    void
 	 */
-	public function Template($Root = '.', $Unknowns = 'remove') {
+	public function __construct($Root = '.', $Unknowns = 'remove') {
 		$this->setRoot($Root);
 		$this->setUnknowns($Unknowns);
 		$this->setVar(array('THEME'=>THEME,'CHARSET'=>CHARSET,'REQUEST_URI'=>htmlentities($_SERVER['REQUEST_URI'])));

@@ -14,7 +14,7 @@ class HTMLPurifier_Strategy_Composite extends HTMLPurifier_Strategy
      */
     var $strategies = array();
     
-    function HTMLPurifier_Strategy_Composite() {
+    function __construct() {
         trigger_error('Attempt to instantiate abstract object', E_USER_ERROR);
     }
     

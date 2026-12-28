@@ -20,7 +20,7 @@ class HTMLPurifier_AttrDef_URI extends HTMLPurifier_AttrDef
     
     var $host;
     
-    function HTMLPurifier_AttrDef_URI() {
+    function __construct() {
         $this->host = new HTMLPurifier_AttrDef_Host();
     }
     

@@ -75,7 +75,7 @@ class HTMLPurifier_ChildDef_Custom extends HTMLPurifier_ChildDef
     /**
      * @param $dtd_regex Allowed child pattern from the DTD
      */
-    function HTMLPurifier_ChildDef_Custom($dtd_regex) {
+    function __construct($dtd_regex) {
         $this->dtd_regex = $dtd_regex;
         $this->_compileRegex();
     }
@@ -84,7 +84,7 @@ class HTMLPurifier_ChildDef_Custom extends HTMLPurifier_ChildDef
      */
     function _compileRegex() {
         $raw = str_replace(' ', '', $this->dtd_regex);
-        if ($raw{0} != '(') {
+        if ($raw[0] != '(') {
             $raw = "($raw)";
         }
         $reg = str_replace(',', ',?', $raw);
@@ -133,7 +133,7 @@ class HTMLPurifier_ChildDef_Required extends HTMLPurifier_ChildDef
     /**
      * @param $elements List of allowed element names (lowercase).
      */
-    function HTMLPurifier_ChildDef_Required($elements) {
+    function __construct($elements) {
         if (is_string($elements)) {
             $elements = str_replace(' ', '', $elements);
             $elements = explode('|', $elements);
@@ -245,7 +245,7 @@ class HTMLPurifier_ChildDef_Empty extends HTMLPurifier_ChildDef
 {
     var $allow_empty = true;
     var $type = 'empty';
-    function HTMLPurifier_ChildDef_Empty() {}
+    function __construct() {}
     function validateChildren($tokens_of_children, $config, $context) {
         return array();
     }
@@ -276,7 +276,7 @@ class HTMLPurifier_ChildDef_Chameleon extends HTMLPurifier_ChildDef
      * @param $inline List of elements to allow when inline.
      * @param $block List of elements to allow when block.
      */
-    function HTMLPurifier_ChildDef_Chameleon($inline, $block) {
+    function __construct($inline, $block) {
         $this->inline = new HTMLPurifier_ChildDef_Optional($inline);
         $this->block  = new HTMLPurifier_ChildDef_Optional($block);
     }
@@ -307,7 +307,7 @@ class HTMLPurifier_ChildDef_Table extends HTMLPurifier_ChildDef
 {
     var $allow_empty = false;
     var $type = 'table';
-    function HTMLPurifier_ChildDef_Table() {}
+    function __construct() {}
     function validateChildren($tokens_of_children, $config, $context) {
         if (empty($tokens_of_children)) return false;
         

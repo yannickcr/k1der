@@ -81,7 +81,7 @@ $lineup[1]=unserialize($matche['lineup1']);
 $lineup[2]=unserialize($matche['lineup2']);
 
 // Si 1vs1
-if(empty($matche['adversaire']) && sizeof($lineup[2])==1) {
+if(empty($matche['adversaire']) && sizeof((array)$lineup[2])==1) {
 		if((int)$lineup[1][0]>0) $clan=$membres->getPseudo($lineup[1][0]);
 		else $clan=$lineup[1][0];
 		if((int)$lineup[2][0]>0) $matche['adversaire']=$membres->getPseudo($lineup[2][0]);
@@ -121,7 +121,7 @@ for($i=0;isset($maps[$i]);$i++) {
 
 // Boucles des Lines Up
 for($j=1;$j<3;$j++) {
-	for($i=0;$i<sizeof($lineup[$j]);$i++) {
+	for($i=0;$i<sizeof((array)$lineup[$j]);$i++) {
 		if((int)$lineup[$j][$i]>0) $pseudo=$membres->getPseudo($lineup[$j][$i]);
 		else $pseudo=$lineup[$j][$i];
 		
